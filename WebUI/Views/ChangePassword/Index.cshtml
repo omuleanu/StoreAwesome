@@ -1,0 +1,19 @@
+@using Omu.StoreAwesome.WebUI.Controllers
+@model ChangePasswordInput
+@using (Html.BeginForm())
+{
+    @Html.EditorFor(o => o.Login)
+    @Html.EditorFor(o => o.CurrentPassword)
+    @Html.EditorFor(o => o.NewPassword)
+    <div class="einfo">
+        Minimum of 8 characters in length.
+    </div>
+    @Html.EditorFor(o => o.ConfirmNewPassword)
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+    <div class="efield">
+        <div class="einput">
+            <input type="submit" value="Change" class="awe-btn awe-btnp" />
+        </div>
+    </div>
+}

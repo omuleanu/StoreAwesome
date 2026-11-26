@@ -1,0 +1,176 @@
+@using Omu.StoreAwesome.WebUI.ViewModels.Input
+@using static Omu.StoreAwesome.WebUI.Controllers.AdminProductsController
+@model ProductInput
+@{
+    Layout = "_AdminLayout2";
+    ViewData["Title"] = "Rich text description - " + Model.Name;
+}
+<div id="picturesPickerCont" style="display:none;">
+    <div id="picturesPicker">
+        @await Html.PartialAsync("PicturesPart", new PicturesEditorModel { ProductId = Model.Id.Value, PictureSelector = true })
+    </div>
+</div>
+
+
+<div id="btnPanel">
+    <button type="button" class="awe-btn" id="btnSave">Save</button>
+    <button type="button" class="awe-btn" data-act="addText">add text</button>
+    <button type="button" class="awe-btn" data-act="addRichText">add rich text</button>
+    <button type="button" class="awe-btn" data-act="addImage">add product image</button>
+    <button type="button" class="awe-btn" data-act="addYTHtml">add YouTube embed html</button>
+</div>
+
+<div id="editor"></div>
+
+<hr />
+
+<h2>Preview</h2>
+<div id="preview"></div>
+
+
+@section scripts {
+    <!-- include libraries(jQuery, bootstrap) -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+
+    <!-- include summernote css/js -->
+    <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote.min.js"></script>
+    <script src="~/js/richEditor.js"></script>
+    <script src="~/js/richTextRenderer.js"></script>
+
+    <script>
+        $(function () {
+            var productId = '@Model.Id';
+            var mainNode = {
+                type: 'cont',
+                children: [
+                    { type: 'text', text: 'hello world' }
+                ]
+            };
+
+            var url = '@Url.Action("GetRichDescModel")';
+            $.get(url, { id: productId }, function (res) {                
+                mainNode = res ? JSON.parse(res) : { type: 'cont', children: [] };
+
+                richEditor({ root: mainNode, productId: productId }).init();
+            });
+
+            
+            $('#btnSave').on('click', function () {
+                $.post('@Url.Action("SaveRichDescModel")', { id: productId, model: JSON.stringify(mainNode) }, function () {
+                    awe.flash(awem.notif('Description has been saved', 5000));
+                });
+            });
+        });
+
+        
+    </script>
+}
+<style>
+    #btnPanel {
+        margin-bottom: .5em;
+    }
+
+    .edToolbar {
+        display: flex;
+    }
+
+    .edCompCont {
+        display: flex;
+        padding: 5px 0;
+        border: 2px dashed gainsboro;
+        flex-wrap: wrap;
+        margin: 10px 0;
+    }
+
+        .edCompCont textarea {
+            width: 100%;
+        }
+
+        .edCompCont .note-editor {
+            flex: 1;
+            flex-basis: 100%;
+        }
+
+        .edCompCont .panel {
+            margin-bottom: 0;
+        }
+
+        .img {
+            display: inline-block;
+        }
+
+    .highlight {
+        background: orange;
+    }
+
+
+    .gg-arrow-up {
+        box-sizing: border-box;
+        position: relative;
+        display: block;
+        transform: scale(var(--ggs,1));
+        width: 22px;
+        height: 22px
+    }
+
+        .gg-arrow-up::after,
+        .gg-arrow-up::before {
+            content: "";
+            display: block;
+            box-sizing: border-box;
+            position: absolute;
+            top: 4px
+        }
+
+        .gg-arrow-up::after {
+            width: 8px;
+            height: 8px;
+            border-top: 2px solid;
+            border-left: 2px solid;
+            transform: rotate(45deg);
+            left: 7px
+        }
+
+        .gg-arrow-up::before {
+            width: 2px;
+            height: 16px;
+            left: 10px;
+            background: currentColor
+        }
+
+    .gg-arrow-down {
+        box-sizing: border-box;
+        position: relative;
+        display: block;
+        transform: scale(var(--ggs,1));
+        width: 22px;
+        height: 22px
+    }
+
+        .gg-arrow-down::after,
+        .gg-arrow-down::before {
+            content: "";
+            display: block;
+            box-sizing: border-box;
+            position: absolute;
+            bottom: 4px
+        }
+
+        .gg-arrow-down::after {
+            width: 8px;
+            height: 8px;
+            border-bottom: 2px solid;
+            border-left: 2px solid;
+            transform: rotate(-45deg);
+            left: 7px
+        }
+
+        .gg-arrow-down::before {
+            width: 2px;
+            height: 16px;
+            left: 10px;
+            background: currentColor
+        }
+</style>

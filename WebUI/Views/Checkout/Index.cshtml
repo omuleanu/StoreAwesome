@@ -1,0 +1,72 @@
+@model OrderInput
+@using Omu.StoreAwesome.WebUI.Utils
+@using static Omu.StoreAwesome.WebUI.Controllers.CheckoutController
+@{
+    ViewData["Title"] = "Checkout";
+    var emptyMessage = "Your Store Awesome Cart is empty";
+    ViewData[Const.NoCornerCart] = true;
+}
+<script>
+    window.noCornerCartHover = 1; // stop corner cart hover
+</script>
+<form action="@Url.Action()" method="post">
+    <div class="bg2">
+        <div id="centerCont" class="cartBox columnFlowMedScr">
+            
+            <div class="cartMain box checkoutItems">
+                <h1>Checkout</h1>
+
+                <div class="cartHeader">
+                    Price
+                    <hr />
+                </div>
+                @(Html.Awe().Grid("cartGrid")
+                    .Mod(o => o.Loading(empMsg: emptyMessage).CustomRender("aweGridRender.checkoutItem"))
+                    .MinHeight(100)
+                    .Groupable(false)
+                    .ShowFooter(false)
+                    .ShowHeader(false)
+                    .Paging(false)
+                    .DataFunc("site.checkoutData")
+                    .ParameterFunc("cart.getItemsParams")
+                    .Columns(
+                    new Column { Bind = "Picture", ClientFormat = UiUtils.PicFormat(Url) },
+                    new Column { Bind = "Name" },
+                    new Column { Bind = "Quantity" },
+                    new Column { Bind = "Price" },
+                    new Column { Bind = "Total" }
+                    ))
+                <div class="subtotal checkoutTotal"></div>
+            </div>
+
+            <div class="box a-big-inputs">
+                @Html.ValidationMessage("Generic")
+                <br />
+                @Html.EditorFor(o => o.FirstName)
+                @Html.EditorFor(o => o.LastName)
+                @Html.EditorFor(o => o.Email)
+                @Html.EditorFor(o => o.ConfirmEmail)
+                @Html.EditorFor(o => o.StreetAddress)
+                <div class="efield">
+                    <div class="elabel">
+                        <label for="State-awed">State</label>
+                    </div>
+                    <div class="einput">
+                        @Html.Awe().DropdownList(new DropdownListOpt { Name = "State", Url = Url.Action("GetStates", "Data"), ClearBtn = true }.CacheStorg())
+                    </div>
+                    @Html.ValidationMessageFor(o => o.State)
+                </div>
+                @Html.EditorFor(o => o.City)
+                @Html.EditorFor(o => o.ZipCode)                
+                <br/>
+                <div class="efield">                    
+                    <div class="einput">
+                        <input type="submit" value="Submit Order" class="awe-btn" />
+                    </div>
+                </div>                
+                
+                @Html.ValidationSummary(true)
+            </div>
+        </div>
+    </div>
+</form>

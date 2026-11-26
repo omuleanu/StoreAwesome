@@ -1,0 +1,29 @@
+@{
+    ViewData["Title"] = "Shopping Cart";
+    ViewData[Const.CartNoCache] = true;
+    ViewData[Const.NoCornerCart] = true;
+}
+<script>
+    window.noCornerCartHover = 1; // stop corner cart hover        
+</script>
+<div class="bg2">
+    <div id="centerCont" class="cartBox">
+        <div class="cartMain box">
+            <h1>Shopping Cart</h1>
+            <div class="cartHeader">
+                Price
+                <hr />
+            </div>
+            @await Html.PartialAsync("CartPart")
+
+            <div class="subtotal cartTotal"></div>
+        </div>
+
+        <div class="buyBox box proceedChkBox">
+            <div class="subtotal cartTotal">Subtotal</div>
+            <div class="btnBlock">
+                <button type="button" class="awe-btn a-lnk-btn" data-url="@(Url.Action("Index", "Checkout"))">Proceed to checkout</button>
+            </div>
+        </div>
+    </div>
+</div>

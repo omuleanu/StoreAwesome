@@ -1,0 +1,81 @@
+@using static Omu.StoreAwesome.WebUI.Controllers.AdminProductsController
+@model ProductInput
+@{
+    Layout = "_AdminLayout2";
+    ViewData["Title"] = Model is null ? "Add Product" : "Product Details";
+}
+@if (Model?.Id is not null)
+{
+    <div class="efield">
+        <a href="@Url.Action("Pictures", "AdminProducts", new { Model.Id })">Pictures</a>
+    </div>
+    <div class="efield">
+        <a href="@Url.Action("RichDescription", "AdminProducts", new { Model.Id })">Rich text description</a>
+    </div>
+}
+
+<form action="@Url.Action("Save")" method="post">
+    @Html.HiddenFor(o => o.Id)
+    @if (Model?.Id.HasValue is true)
+    {
+        <div class="efield">
+            <div class="econt">
+                <div class="elabel">
+                    State
+                </div>
+                <div class="einput">
+                    @Html.Awe().Toggle(new ToggleOpt { Name = "IsActive", Yes = "Active", No = "Testing", Width = "7em" })
+                </div>
+            </div>
+            @Html.ValidationMessageFor(o => o.IsActive)
+        </div>
+    }
+    @Html.EditorFor(o => o.Name)
+    @Html.EditorFor(o => o.Price)    
+
+    <div class="efield">
+        <div class="econt">
+            <div class="elabel">
+                <label for="Priority-awed">
+                Priority 
+                </label>
+                (optional, used for sorting, higher priority higher in search results)
+            </div>
+            <div class="einput">
+                @Html.Awe().NumericInput(new (){ Name = "Priority", AllowNegative = true })
+            </div>
+        </div>
+        @Html.ValidationMessageFor(o => o.Priority)
+    </div>
+
+    <div class="efield">
+        <div class="econt">
+            <div class="elabel">
+                Description
+            </div>
+            <div class="einput">
+                @Html.TextAreaFor(o => o.Description)
+            </div>
+        </div>
+        @Html.ValidationMessageFor(o => o.Description)
+    </div>
+      
+    <div class="efield">
+        <div class="einput">
+            <input type="submit" value="Submit" class="awe-btn" />
+        </div>
+    </div>
+</form>
+
+@section scripts
+{
+    @if (TempData[Const.Success] is not null)
+    {
+        <script>
+            $(function () {
+                awe.flash(awem.notif('Product saved successfully', 10000));
+            });
+        </script>
+    }
+
+}

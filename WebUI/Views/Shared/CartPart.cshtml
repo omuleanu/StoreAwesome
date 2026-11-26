@@ -1,0 +1,61 @@
+@using Omu.StoreAwesome.WebUI.Utils
+@{
+    var quantFormat = Html.Awe().NumericInput(new ()
+            {
+                Name = "Quantity",
+                Min = 1,
+                Prefix = "cartGrid.(Id)",
+                Svalue = ".(Quantity)",  
+                BigSpinButtons = true,            
+                NoFocusOnSpin = true,
+                SyncScript = true
+            }).ToString();
+
+    var quantDropDownFormat = Html.Awe().DropdownList(new ()
+            {
+                Name = "Quantity",                
+                Prefix = "cartGrid.(Id)",
+                Svalue = ".(Quantity)",
+                DataFunc = "site.getQuantityData",
+                AutoSearch = false,                
+                SyncScript = true
+            }).ToString();
+
+    var emptyMessage = "Your Store Awesome Cart is empty";
+}
+
+@(Html.Awe().Grid("cartGrid")
+    .Mod(o => o.Loading(empMsg: emptyMessage).CustomRender("aweGridRender.cartItem"))
+    .MinHeight(100)
+    .Groupable(false)
+    .ShowHeader(false)
+    .ShowFooter(false)
+    .Load(false)
+    .Paging(false)
+    .DataFunc(ViewData[Const.CartNoCache] is null ? "site.getCartData" : "site.checkoutData")
+    .ParameterFunc("cart.getItemsParams")
+    .Columns(
+        new Column { Bind = "Picture", ClientFormat = UiUtils.PicFormat(Url) },
+        new Column { Bind = "Quantity", Header = "Quantity", ClientFormatFunc = "quantColFormat" }
+    ))
+
+<script>
+    function quantColFormat(model) {
+        var num = @Html.Raw(Autil.JsonEncode(quantFormat));
+        var dd = @Html.Raw(Autil.JsonEncode(quantDropDownFormat));
+        var res = model.Quantity > 25 ? num : dd;
+
+        res = res.replaceAll('.(Quantity)', model.Quantity);
+        res = res.replaceAll('.(Id)', model.Id);
+        return res;
+    }
+</script>
+
+@if (ViewData[Const.NoCornerCart] is not null)
+{
+    <script>
+        $(function () {
+            site.initCart();
+        });
+    </script>
+}

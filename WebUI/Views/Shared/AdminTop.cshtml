@@ -1,0 +1,22 @@
+<header id="header">
+    <nav role="navigation" class="navmain">
+        @if (User.IsInRole("admin"))
+        {
+            <ul class="menu mainmenu">
+                <li id="logoli">
+                    <a href="@Url.Action("Panel", "Admin")" id="btnLogo">
+                        <i class="logo"></i>
+                    </a>
+                </li>
+                <li><a class="menua" href="@Url.Action("Panel", "Admin", new {area = ""})">Panel</a></li>
+                <li><a class="menua" href="@Url.Action("Index", "Home")">Home</a></li>
+            </ul>
+
+            <div class="flexContEnd">
+                <ul class="menu">
+                    <li><a class="menua" href="@Url.Action("SignOut", "Admin")">Sign Out</a></li>
+                </ul>                
+            </div>
+        }        
+    </nav>
+</header>

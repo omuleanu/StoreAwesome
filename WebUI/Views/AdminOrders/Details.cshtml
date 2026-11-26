@@ -1,0 +1,68 @@
+@using Omu.StoreAwesome.WebUI.Core.Data
+@model Order
+
+<div class="displayGroup">
+    <div class="efield">
+        <div class="elabel">
+            First Name:
+        </div>
+        @Model.FirstName
+    </div>
+    <div class="efield">
+        <div class="elabel">
+            Last Name:
+        </div>
+        @Model.LastName
+    </div>
+</div>
+
+<div class="displayGroup">
+    <div class="efield">
+        <div class="elabel">
+            City:
+        </div>
+        @Model.City
+    </div>
+    <div class="efield">
+        <div class="elabel">
+            Street Address:
+        </div>
+        @Model.StreetAddress
+    </div>
+</div>
+<div class="displayGroup">
+    <div class="efield">
+        <div class="elabel">
+            State:
+        </div>
+        @MemDb.GetStateName(Model.State)
+    </div>
+    <div class="efield">
+        <div class="elabel">
+            Zip Code:
+        </div>
+        @Model.ZipCode
+    </div>
+</div>
+<div class="displayGroup">
+    <div class="efield">
+        <div class="elabel">
+            Date:
+        </div>
+        @Model.DateCreated
+    </div>
+</div>
+
+@(Html.Awex().Grid<OrderItem>("OrderItems")
+.Url(Url.Action("OrderItemsGridGetData"))
+.Main()
+.Groupable(false)
+.Parameter("orderId", Model.Id)
+.Columns(b =>
+{
+    b.Add(o => o.Id).Width(100).Mod(o => o.Autohide());
+    b.Add(o => o.ProductName).Header("Product");
+    b.Add(o => o.Quantity).Width(100);
+    b.Add(o => o.UnitPrice).Header("Unit Price").Width(130);
+})
+)

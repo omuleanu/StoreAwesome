@@ -1,0 +1,5 @@
+@{
+    Layout = "_FieldLayout";
+    ViewData["__idpostfix"] = "-awed";    
+}
+@Html.Awe().NumericInput(new NumericInputOpt { Name = "", Decimals = 2, Svalue = Model is null ? "" : Model.ToString("0.00") })

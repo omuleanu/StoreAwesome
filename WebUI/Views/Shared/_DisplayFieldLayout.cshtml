@@ -1,0 +1,10 @@
+<div class="efield">
+    <div class="econt">
+        <div class="elabel">
+            @Html.Label("", null) @* get property name here so instead of null I could pass MyFunc(propName) *@
+        </div>
+        <div class="einput">
+            @RenderBody()
+        </div>
+    </div>    
+</div>

@@ -1,0 +1,64 @@
+@using Omu.StoreAwesome.WebUI.Utils
+@using static Omu.StoreAwesome.WebUI.Controllers.HomeController
+@{
+    var keyword = UiUtils.GetQueryStringKeyword(Context);
+    var gpage = 1;
+    var pagePrm = Context.Request.Query["page"];
+    if (!string.IsNullOrEmpty(pagePrm))
+    {
+        if (int.TryParse(pagePrm, out int parsedPage))
+        {
+            gpage = parsedPage;
+        }
+    }
+
+    var title = "Buy products in our store";
+    var pageh1 = title;
+
+    if (!string.IsNullOrEmpty(keyword))
+    {
+        title = "Store Awesome: " + keyword;
+        pageh1 = "Results";
+    }
+
+    ViewData["Title"] = title;
+}
+
+<div id="centerCont">
+    <div class="cartMain homeBox">
+        <h1> @pageh1</h1>
+
+        <br />
+
+        @(Html.Awe().Grid("gridProducts")
+            .CssClass("prodGrid")
+            .MinHeight(300)
+            .Groupable(false)
+            .ShowHeader(false)
+            .Page(gpage)
+            .PageSize(12)
+            .DataFunc("productsDataFunc('" + Url.Action("ProductsGrid", "Data") + "', '" + Globals.ProductsListVersion + "')")
+            .Parameter("search", UiUtils.GetQueryStringKeyword(Context))
+            .Mod(o => o.CustomRender("aweGridRender.productItem").Loading(empMsg: "No results found"))
+            .Columns(
+            new Column { Bind = "Id" },
+            new Column { Bind = "Name" },
+            new Column { Bind = "Description" },
+            new Column { Bind = "Price" },
+            new Column { Id = "Picture", ClientFormat = UiUtils.PicFormat(Url) }
+            ))
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/js/products.js" asp-append-version="true"></script>
+    <script>        
+        site.resKeyword = '@keyword';
+        site.resPage = '@pagePrm';
+        $(function(){       
+            setTimeout(function() {                
+                site.initCart();    
+            }, 500);            
+        });
+    </script>
+}

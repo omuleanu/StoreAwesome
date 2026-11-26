@@ -1,0 +1,72 @@
+@{
+    var ver = 5;
+    var description = ViewData["Desc"];
+}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    @if (description != null)
+    {
+        <meta name="description" content="@description">
+    }
+    <title>@(ViewData["Title"] + " | ASP.net Core Store Demo")</title>
+    <link rel="shortcut icon" href="@Url.Content("~/favicon.ico")" type="image/x-icon" />
+    <link rel="apple-touch-icon image_src" href="@Url.Content("~/apple-touch-icon.png")">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto&display=swap"
+        rel="stylesheet" crossorigin="anonymous">
+
+    <link href="~/lib/awe/css/themes/mui/AwesomeMvc.css?v=@ver" rel="stylesheet" type="text/css" id="aweStyle" />
+    <link href="~/css/site.css?v=@ver" rel="stylesheet" type="text/css" />
+
+</head>
+
+<body>
+    @await Html.PartialAsync("setvars", ver)
+    @await Html.PartialAsync("top")
+    <main id="main" role="main" class="midBody">
+        @RenderBody()
+
+        <br />
+        <br class="clearb" />
+        <div style="padding: 1.3em;">
+            <div class="demoMessage">
+                This website is a demo, to see how products and orders are managed you can access the <a
+                    href="@Url.Action("signin", "admin")">Admin Panel</a>.
+            </div>
+        </div>
+        <div id="feedback" class="awe-btn nowave bluebtn">contact us</div>
+        @await Html.PartialAsync("Footer")
+    </main>
+    @Html.CookieMsg()
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js" crossorigin="anonymous"></script>
+
+    <script src="~/lib/awe/js/AwesomeMvc.js" asp-append-version="true"></script>
+    <script src="~/lib/awe/js/awem.js" asp-append-version="true"></script>
+    <script src="~/lib/awe/js/aweUtils.js" asp-append-version="true"></script>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/aweGridRender.js" asp-append-version="true"></script>
+    <script src="~/js/cstorg.js" asp-append-version="true"></script>
+
+    <script src="~/lib/ovld/dist/ovld.js" asp-append-version="true" defer></script>
+    <script src="~/lib/ovld/dist/ovld.unobtrusive.js" asp-append-version="true" defer></script>
+
+    @*calling init after aweUtils.js and validate.js*@
+    @Html.Awe().Init()
+
+    @RenderSection("scripts", false)
+    <script src='https://www.google.com/recaptcha/api.js' async defer></script>
+</body>
+
+</html>
+<!--       _
+      .__(.)< (MEOW)
+       \___)
+~~~~~~~~~~~~~~~~~~-->

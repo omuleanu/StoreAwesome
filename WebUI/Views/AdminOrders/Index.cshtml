@@ -1,0 +1,31 @@
+@{
+    Layout = "_AdminLayout2";
+    ViewData["Title"] = "Admin Orders";
+}
+
+@(Html.Awex().Grid<Order>("orders")
+    .CssClass("adminGrid")
+    .Url(Url.Action("GridGetData", "AdminOrders"))
+    .Groupable(false)
+    .Persistence(Persistence.Session)
+    .Main()     
+    .Columns(b =>
+    {
+        b.Add(o => o.Id).Width(75).Mod(o => o.Autohide());
+        b.Add(new Column { ClientFormat = UiUtils.PopupDetailsOpenBtn("Details", "OrderDetails"), Width = 120 }).Mod(o => o.Caption("details"));
+        b.Add(o => o.SubTotal).Width(150);
+        b.Add(o => o.DateCreated).Header("Date").Width(100); 
+        b.Add(o => o.State);
+        b.Add(o => o.City);    
+        b.Add(o => o.StreetAddress).Header("Address");
+        b.Add(o => o.Email);
+    })
+)
+
+    @(Html.Awe().InitPopup(new PopupOpt{
+        Name = "OrderDetails",
+        Title = "Order details",
+        Modal = true,
+        OutClickClose = true,
+        Url = Url.Action("Details")
+    }))        

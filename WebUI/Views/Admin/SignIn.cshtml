@@ -1,0 +1,31 @@
+@using Omu.StoreAwesome.WebUI.ViewModels.Input
+@model SignInInput
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Sign In";
+}
+<div class="box signbox">
+    <div class="flex1 box a-big-inputs">
+        <h1 class="a-text-center">Sign In</h1>
+        @using (Html.BeginForm())
+        {
+            @Html.EditorFor(o => o.Login)
+            @Html.EditorFor(o => o.Password)
+            @Html.EditorFor(o => o.Remember)
+            <br />
+            <div class="efield">
+                <div class="einput">
+                    <input type="submit" value="Sign in" class="awe-btn" />
+                </div>
+            </div>
+        }
+    </div>
+
+    <div style="max-width:310px">
+    @Html.ValidationSummary(true)
+    </div>
+    <div class="explain">
+        <p>Login: admin</p>
+        <p>Password: 1</p>
+    </div>
+</div>

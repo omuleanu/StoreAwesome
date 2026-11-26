@@ -1,0 +1,25 @@
+@using Omu.StoreAwesome.WebUI.ViewModels.Input
+@using static Omu.StoreAwesome.WebUI.Controllers.AdminProductsController
+@model ProductInput
+@{
+    Layout = "_AdminLayout2";
+    ViewData["Title"] = "Pictures - " + Model.Name;
+    ViewData["productId"] = Model.Id;
+}
+<div class="efield">
+    <a href="@Url.Action("Edit", "AdminProducts", new { Model.Id })">Main Details</a>
+</div>
+
+@await Html.PartialAsync("PicturesPart", new PicturesEditorModel { ProductId = Model.Id.Value })
+
+@section scripts
+{
+    @if (TempData[Const.Success] is not null)
+    {
+        <script>
+            $(function () {
+                awe.flash(awem.notif('Product saved successfully', 10000));
+            });
+        </script>
+    }
+}

@@ -1,0 +1,15 @@
+@model int
+@using Omu.StoreAwesome.WebUI.Models;
+@using Omu.StoreAwesome.WebUI.Utils
+@{
+    var action = ViewContext.RouteData.Values["Action"];
+    var controller = ViewContext.RouteData.Values["Controller"];
+}
+<script>
+    document.ver = '@Model';
+    document.dev = '@(Html.IsDev().ToString().ToLower())';
+    document.root = '@Url.Content("~")';
+    document.action = '@action';
+    document.controller = '@controller';
+    document.themeCookie = '@DemoSettings.CookieName';
+</script>

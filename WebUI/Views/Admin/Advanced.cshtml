@@ -1,0 +1,24 @@
+@{
+    Layout = "_AdminLayout2";
+    ViewData["Title"] = "Admin Advanced";
+}
+
+<ul class="menuList">
+    <li><a href="@Url.Action("Index", "AdminLogs")">Application Logs</a></li>    
+    <li></li>
+</ul>
+
+<button type="button" class="awe-btn" onclick="changePass()">change password</button>
+
+<script>
+    function changePass() {
+        awe.open({
+            id: 'changePass',
+            url: '@Url.Action("Index", "ChangePassword")',
+            type: 'popupForm',
+            width: 350,
+            modal: true,
+            success: function () { awem.notif('password has been changed, (admin:1 will still work, for demo purposes)', 5000); }
+        });
+    }
+</script>

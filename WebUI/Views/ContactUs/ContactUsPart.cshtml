@@ -1,0 +1,71 @@
+@using Omu.StoreAwesome.WebUI.Utils.Helpers
+@{
+    Layout = null;
+}
+<div class="contactUsForm nform">    
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        <div style="padding: 0 .2em;">
+            <div class="efield">
+                <div class="elabel">
+                    <label for="Email">
+                        Your email
+                    </label>
+                </div>
+                <div class="einput">
+                    @Html.Awe().TextBox("Email").Prefix("contactUs")
+                    @Html.ValidationMessage("Email")
+                </div>
+            </div>
+            <div class="efield">
+                <div class="elabel"></div>
+                The Email provided will be used to send you a reply.
+            </div>
+            <div class="efield">
+                <div class="elabel">
+                    <label for="Message">
+                        Message
+                    </label>
+                </div>
+                <div class="einput">
+                    @Html.TextArea("Message", new { @class = "awe-txt" })
+                    @Html.ValidationMessage("Message")
+                </div>
+            </div>
+            <div class="efield">
+                <div class="elabel">
+                    <label for="recaptcha">
+                        Security check
+                    </label>
+
+                </div>
+                <div class="einput">
+                    <div>
+                        @Html.Recaptcha("recaptcha1")
+                        @Html.ValidationMessage("captcha")
+                    </div>
+                </div>
+            </div>
+            <div class="efield einfo">
+                Your Message and additional info will be sent to us.
+                See <a href="@Url.Action("PrivacyPolicy","Company")">Privacy Policy</a> and
+                <a href="@Url.Action("TermsOfUse","Company")">Terms of Use</a>.<br />
+                If you don't get a reply, make sure to check your <b>spam/junk</b> folder, subject: "Store Awesome contact us".<br />                
+            </div>
+            <div style="text-align: center; color: purple;">
+                Demo contact us form, the message and e-mail will be visible in the Admin Panel.
+            </div>
+            <div class="">                
+                <div class="einput">
+                    <button type="submit" class="awe-btn awe-btnp">
+                        Send Message
+                    </button>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+<script>
+    $(function() { site.disbFormSubmit('.contactUsForm form'); });
+</script>

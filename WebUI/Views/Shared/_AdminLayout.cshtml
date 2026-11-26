@@ -1,0 +1,57 @@
+@{
+    var ver = 1;
+    var description = ViewData["Desc"] ?? "ASP.net Core Awesome Store demo app";
+}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@(ViewData["Title"] + " | ASP.net Core Store Demo")</title>
+    <link rel="shortcut icon" href="@Url.Content("~/favicon.ico")" type="image/x-icon" />
+    <link rel="apple-touch-icon image_src" href="@Url.Content("~/apple-touch-icon.png")">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto&display=swap"
+        rel="stylesheet">
+
+    <link href="~/lib/awe/css/themes/mui/AwesomeMvc.css?v=@ver" rel="stylesheet" type="text/css" id="aweStyle" />
+    <link href="~/css/site.css?v=@ver" rel="stylesheet" type="text/css" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+</head>
+
+<body>
+    @await Html.PartialAsync("setvars", ver)
+    @await Html.PartialAsync("AdminTop")
+    <main id="main" role="main" class="midBody">
+        <div class="bg2">
+            <div id="centerCont" class="cartBox">
+                @RenderBody()
+            </div>
+        </div>
+        <br />
+        <br class="clearb" />
+    </main>
+
+
+
+    <script src="~/lib/awe/js/AwesomeMvc.js" asp-append-version="true"></script>
+    <script src="~/lib/awe/js/awem.js" asp-append-version="true"></script>
+    <script src="~/lib/awe/js/aweUtils.js" asp-append-version="true"></script>
+    <script src="~/lib/awe/js/comp/datepicker.js" asp-append-version="true"></script>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/aweGridRender.js" asp-append-version="true"></script>
+    <script src="~/js/cstorg.js" asp-append-version="true"></script>
+
+    <script src="~/lib/ovld/dist/ovld.js" asp-append-version="true" defer></script>
+    <script src="~/lib/ovld/dist/ovld.unobtrusive.js" asp-append-version="true" defer></script>
+    @*calling init after aweUtils.js and validate.js*@
+    @Html.Awe().Init()
+
+    @RenderSection("scripts", false)
+</body>
+
+</html>

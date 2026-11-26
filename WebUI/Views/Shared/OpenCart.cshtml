@@ -1,0 +1,10 @@
+@await Html.PartialAsync("CartPart")
+<div class="o-pbtns">
+    <div class="crtTotal"></div>
+    <div class="btnbar">
+    <a href="@Url.Action("Index", "Cart")" class="awe-btn">
+        View Cart
+    </a>
+        <button type="button" class="awe-btn a-lnk-btn btnPopupCheckout" data-url="@(Url.Action("Index", "Checkout"))">Checkout</button>
+    </div>
+</div>

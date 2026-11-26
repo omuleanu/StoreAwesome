@@ -1,0 +1,46 @@
+@{
+    Layout = "_AdminLayout2";
+    ViewData["Title"] = "Admin Products";
+}
+
+<div class="bar">
+    <a class="awe-btn" href="@Url.Action("Add", "AdminProducts")">Add new product</a>
+    @Html.Awe().TextBox("txtSearch").Placeholder("search...")
+</div>
+
+@(Html.Awex().Grid<Product>("products")
+.Main()
+.CssClass("adminGrid")
+.Url(Url.Action("GridGetData", "AdminProducts"))
+.Groupable(false)
+.Persistence(Persistence.Session)
+.Parent("txtSearch", "search")
+.Columns(b =>
+{
+    b.Add(o => o.Id).Width(75).Mod(o => o.Autohide());
+
+    b.Add(new Column
+    {
+        ClientFormat = $"<a class='imgCont' href='{Url.Action("Pictures", "AdminProducts")}/.(Id)'>" + UiUtils.PicFormat(Url) +
+    "</a>",
+        Width = 100,
+        CssClass = "gcellnopad"
+    }).Mod(o => o.Caption("Picture"));
+
+    b.Add(o => o.Name, new Column
+    {
+        ClientFormat = $"<a href='{Url.Action("Edit", "AdminProducts")}/.(Id)'>.(Name)</a>"
+    });
+
+    b.Add(o => o.Price).Width(100);
+
+    b.Add(o => o.IsActive).Width(90).Header("Active");
+    b.Add(o => o.Priority).Width(90).Header("Priority");
+    b.Add(new Column
+    {
+        ClientFormat = $"<a class='awe-btn' href='{Url.Action("Pictures", "AdminProducts")}/.(Id)'>Pictures</a>",
+        Width = 120
+    })
+    .Mod(o => o.Caption("Pictures button"));
+})
+)

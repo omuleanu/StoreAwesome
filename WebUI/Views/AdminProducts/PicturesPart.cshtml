@@ -1,0 +1,198 @@
+@using Omu.StoreAwesome.WebUI.ViewModels.Input
+@model PicturesEditorModel
+@{
+    var productId = Model.ProductId;
+}
+<script src="~/js/sitePictures.js" asp-append-version="true"></script>
+<script>
+    $(function () {
+        sitePictures.init({
+            picsUrl: '@Url.Action("GetPictures", "AdminProducts")',
+            deleteUrl: '@Url.Action("DeletePicture", "AdminProducts")',
+            saveUrl: '@Url.Action("SavePictures")'
+        });
+    });
+</script>
+
+<div id="myDropCont">
+    <div class="efield os-py-4">
+        <div class="einput">
+            <button type="button" class="btnSavePics awe-btn">Save pictures</button>
+        </div>
+    </div>
+    <div id="mainPicsCont">
+        @(Html.Awe().Grid("picsGrid")
+            .CssClass("uplpics")
+            .DataFunc("sitePictures.getPicsData")
+            .MovableRows(new MoveRowsOpt { HandleSelector = ".rowDragHandle" })
+            .MinHeight(150)
+            .ColumnWidth(100)
+            .Paging(false)
+            .ShowFooter(false)
+            .Parent("productId", "productId")
+            .Columns(
+            new Column { Width = 40, ClientFormatFunc = "sitePictures.dragColumn" },
+            new Column { ClientFormatFunc = "sitePictures.uplImg", Width = 125, Header = "Picture", CssClass = "gcellnopad" },
+            new Column { Prop = "size", Header = "Size", ClientFormatFunc = "sitePictures.uplSize(" + (Model.PictureSelector ? 1: 0)  + ")" },
+            new Column { ClientFormat = UiUtils.DeleteUplBtn(), Width = 100 }
+            ))
+        <div id="cropCont">
+            <div class="btnBar">
+                <button onclick="sitePictures.setAspectRatio(1)" type="button" class="awe-btn">1:1</button>
+                <button onclick="sitePictures.setAspectRatio(4/3)" type="button" class="awe-btn">4:3</button>
+                <button onclick="sitePictures.setAspectRatio(4/5)" type="button" class="awe-btn">4:5</button>
+                <button onclick="sitePictures.setAspectRatio(0)" type="button" class="awe-btn">Free</button>
+                <button id="btnCancelCrop" type="button" class="awe-btn">Cancel</button>
+                <button id="btnExecCrop" type="button" class="awe-btn">OK</button>
+            </div>
+            <div id="cropEditor">
+            </div>
+        </div>
+    </div>
+    <br />
+
+    <div class="efield">
+        <button type="button" id="btnUpload" class="awe-btn">Add pictures</button>
+
+        <input type="file" id="picFiles" multiple style="display:none;" />
+        <input type="hidden" id="productId" value="@productId" />
+
+        <div class="fdropCont">
+            <div class="box__input">
+                <svg class="box__icon" xmlns="http://www.w3.org/2000/svg" width="50" height="43" viewBox="0 0 50 43"><path d="M48.4 26.5c-.9 0-1.7.7-1.7 1.7v11.6h-43.3v-11.6c0-.9-.7-1.7-1.7-1.7s-1.7.7-1.7 1.7v13.2c0 .9.7 1.7 1.7 1.7h46.7c.9 0 1.7-.7 1.7-1.7v-13.2c0-1-.7-1.7-1.7-1.7zm-24.5 6.1c.3.3.8.5 1.2.5.4 0 .9-.2 1.2-.5l10-11.6c.7-.7.7-1.7 0-2.4s-1.7-.7-2.4 0l-7.1 8.3v-25.3c0-.9-.7-1.7-1.7-1.7s-1.7.7-1.7 1.7v25.3l-7.1-8.3c-.7-.7-1.7-.7-2.4 0s-.7 1.7 0 2.4l10 11.6z"></path></svg>
+                <input type="file" name="files[]" id="file" class="box__file" multiple>
+                <label for="file"><strong>Click to pick files</strong><span class="box__dragndrop"> or drag them here</span>.</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="efield">
+        <div class="einput">
+            <button type="button" class="btnSavePics awe-btn">Save pictures</button>
+        </div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css" integrity="sha512-hvNR0F/e2J7zPPfLC9auFe3/SE0yG4aJCOd/qxew74NN7eyiSKjr7xJJMu1Jy2wf7FXITpWS1E/RY8yzuXN7VA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js" integrity="sha512-9KkIqdfN7ipEW6B6k+Aq20PV31bjODg4AA52W+tYtAE0jE0kMx49bjJ3FgvS56wzmyfMUHbQ4Km2b7l9+Y/+Eg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+<style>
+    .fdropCont {
+        font-size: 1.25rem;
+        position: relative;
+        text-align: center;
+        border-radius: .3em;
+    }
+
+        .fdropCont.has-advanced-upload {
+            transition: background-color .15s linear;
+        }
+
+            .fdropCont.has-advanced-upload .box__dragndrop {
+                display: inline;
+            }
+
+    .box__dragndrop {
+        display: none;
+    }
+
+    .box__file {
+        width: 0.1px;
+        height: 0.1px;
+        opacity: 0;
+        overflow: hidden;
+        position: absolute;
+        z-index: -1;
+    }
+
+    .fdropCont.is-dragover {
+        background-color: grey;
+    }
+
+    .fdropCont.is-uploading .box__input {
+        visibility: none;
+    }
+
+    .fdropCont.is-uploading .box__uploading {
+        display: block;
+    }
+
+    .fdropCont.has-advanced-upload .box__icon {
+        height: 35px;
+        fill: #92b0b3;
+    }
+
+    .rowDragHandle {
+        display: inline-block;
+        vertical-align: text-bottom;
+        margin-right: .5em;
+        cursor: pointer;
+        padding: .1em;
+    }
+
+    /*css.gg*/
+    .gg-menu-grid-o {
+        box-sizing: border-box;
+        position: relative;
+        display: block;
+        transform: scale(1);
+        width: 16px;
+        height: 16px;
+    }
+
+        .gg-menu-grid-o::before {
+            content: "";
+            display: block;
+            box-sizing: border-box;
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: currentColor;
+            box-shadow: 0 6px 0, 6px 6px 0, 12px 6px 0, 6px 12px 0, 12px 12px 0, 6px 0 0, 12px 0 0, 0 12px 0;
+            border-radius: 22px;
+        }
+
+    #mainPicsCont {
+        display: flex;
+    }
+
+    #cropCont {
+        display: none;
+        border: 1px solid gainsboro;
+        padding: 0.5em;
+    }
+
+    #cropEditor {
+        flex: 1;
+        max-height: calc(100vh - 170px);
+    }
+
+        #cropEditor img {
+            max-width: 100%;
+        }
+
+    .uplImgCont {
+        overflow: hidden;
+        display: block;
+        position: relative;
+        height: calc(275px / 2);
+        width: 100%;
+    }
+
+    .btnBar {
+        text-align: right;
+        padding: .5em;
+    }
+
+    .btnCrop {
+        width: 100%;
+    }
+
+    .cropBtnCont {
+        padding: 5px;
+    }
+
+    .os-py-4 {
+        padding: 1em 0;
+    }
+</style>

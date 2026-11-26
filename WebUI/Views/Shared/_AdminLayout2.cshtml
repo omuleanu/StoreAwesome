@@ -1,0 +1,14 @@
+@{
+    Layout = "_AdminLayout";
+}
+<div class="flex1 box cont100">
+    <h1 class="mheader">@ViewData["Title"]</h1>
+    <div class="breadc">
+    @Html.BreadCrumbs()
+    </div>
+    @RenderBody()
+</div>
+
+@section scripts {
+    @RenderSection("scripts", false)
+}

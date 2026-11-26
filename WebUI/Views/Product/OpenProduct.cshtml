@@ -1,0 +1,100 @@
+@using Omu.StoreAwesome.WebUI.ViewModels.Dto
+@model Product
+@{
+    ViewData["Title"] = Model.Name;
+    var pics = JsonUtils.TryDeserialize<PicDbDto[]>(Model.Picture);
+}
+<div id="centerCont" class="pdBox">
+    <div id="pd" class="pd">
+        @Html.ProductBreadCrumb()
+        <div class="pd-cont">            
+            <div id="imageBlock">
+                @if (pics is not null)
+                {
+                    <div class="pd-thumbs">
+                        @foreach (var pic in pics)
+                        {
+                            <div class="pd-thumb awe-field onmove" data-img="@UiUtils.ProdImgPath(Url, Model.Id.Value, pic.Name)">
+                                <img src="@UiUtils.ProdThumbImgPath(Url, Model.Id.Value, pic.Name)" />
+                            </div>
+                        }
+                    </div>
+                }
+                <div class="pd-img">
+                    <img id="mainImg" class="mainImg pd-pgMainImg" loading="eager" fetchpriority="high" src='@Url.Content("~/pictures/Products/" + UiUtils.ProdFirstPartPath(Model))' alt='@Model.Name' />
+                    <div id="magnifierLens"></div>
+                    <div class="pd-imgCaption center imgRoll a-color-secondary">Roll over image to zoom in</div>
+                    <div class="pd-imgCaption center imgClick a-color-secondary">Click image to open expanded view</div>
+                </div>
+
+            </div>
+            <div class="pd-details">
+                <h1 class="a-size-large">
+                    @Model.Name
+                </h1>
+                <hr />
+                <p class="a-price">$ @Model.Price.ToString("0.00")</p>
+
+                <div class="pd-quant a-edit-cont">
+                    <label for="ProdQuantity-awed">Quantity:</label>
+               @(Html.Awe().DropdownList(new DropdownListOpt{
+                   Name = "ProdQuantity",
+                   Value = 1,
+                   DataFunc = "site.getQuantityData",
+                   AutoSearch = false
+               }))
+                </div>
+                <div class="pd-btnCont">
+                    <button type="button" class="awe-btn addToCartAct" onclick="site.addToCart('@Model.Id', $('#ProdQuantity').val())">Add to cart</button>
+                </div>
+            </div>
+
+            <div class="pd-viewPics popupVisib">
+                <div class="pd-cont">
+                    <div class="pd-popZoomScreen" style="background-image: url(@Url.Content("~/pictures/Products/" + UiUtils.ProdFirstPartPath(Model)))"></div>
+                    <div class="pd-viewSide">
+                        <div class="a-size-medium pd-viewName">
+                            @Model.Name
+                        </div>
+                        @if (pics is not null)
+                        {
+                            <div class="pd-thumbs">
+                                @foreach (var pic in pics)
+                                {
+                                    <div class="pd-thumb awe-field" data-img="@UiUtils.ProdImgPath(Url, Model.Id.Value, pic.Name)">
+                                        <img src="@UiUtils.ProdThumbImgPath(Url, Model.Id.Value, pic.Name)" />
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="pd-zoom popupVisib">
+                <div class="pd-zoomScreen"></div>
+            </div>
+        </div>
+        <div class="prodDesc flexCont">
+            <div class="flex1">
+            <h2>Product Description</h2>
+            @Model.Description
+            </div>
+            <div id="richDescription" class="flex1">
+
+            </div>            
+        </div>
+    </div>
+</div>
+@section scripts {
+    <script src="~/js/sitePictures.js" asp-append-version="true"></script>
+    <script src="~/js/richTextRenderer.js" asp-append-version="true"></script>
+    <script src="~/js/openProduct.js" asp-append-version="true"></script>
+    <script>
+        $(function () {
+            prodPg.initRichDesc({ id: '@Model.Id', url: '@Url.Action("GetRichDescModel")' });
+            setTimeout(function () {
+                site.initCart();
+            }, 500);
+        });
+    </script>
+}

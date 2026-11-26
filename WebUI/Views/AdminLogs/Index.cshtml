@@ -1,0 +1,183 @@
+@using Omu.StoreAwesome.WebUI.Utils.Logs
+@{
+    Layout = "_AdminLayout2";
+    ViewData["Title"] = "Application Logs";
+    var dates = ViewData["dates"] as IEnumerable<LogsRepo.LogDay>;
+}
+<div class="efield">
+    <div class="elabel">
+        Log date:
+    </div>
+    @(Html.Awe().DatePicker(new DatePickerOpt
+    {
+        Name = "logDate",        
+        DayFunc = "logDateDay",
+        ReadonlyInput = true
+    }))
+</div>
+
+<div class="efield">
+    <div class="elabel">
+        Search:
+    </div>
+    @(Html.Awe().TextBox(new TextBoxOpt
+    {
+        Name = "txtSearch",
+        Placeholder = "search..."
+    }))
+</div>
+@(Html.Awe().Grid("gridLogs")
+    .Load(false)
+    .Mod(o => o.Main())
+    .Resizable()
+    .Reorderable()
+    .PageSize(100)
+    .Parent("txtSearch", "search")
+    .DataFunc("gridLogsGetData")
+    .Columns(
+        new Column { Bind = "Date", Prop = "DateStr", Width = 200 },
+        new Column { Bind = "Level", Width = 150 },
+        new Column { Bind = "Message", MinWidth = 500 },
+        new Column { Bind = "TraceId", Width = 150 },
+        new Column { Bind = "SpanId", Width = 150 }
+    ))
+
+<script>
+    var dates = @Html.Raw(Autil.JsonEncode(dates.Reverse()));
+    var logData = null;
+    var pageSize = 1000;
+
+    $(function () {
+        if (dates.length) {
+            awef.loop(dates, function (d) {
+                d.date = new Date(d.CreationDate);
+            });
+
+            $('#logDate').data('api').setDate(dates[0].date);
+
+            loadLogsForDate(dates[0]);
+        }
+
+        $('#logDate').on('change', function () {
+            var date = new Date($(this).val());
+            var ndate = getLogDate(date)
+            if (ndate) {
+                loadLogsForDate(ndate);
+            } else {
+                awem.notif('selected date not present in logged days');
+            }
+        });
+
+        $('#txtSearch').keyup(loadGrid);
+    });
+
+    function loadGrid() {
+        $('#gridLogs').data('api').load();
+    }
+
+    function getLogDate(dateToLookFor) {
+        var res;
+        awef.loop(dates, function (d) {
+            if (dateOnlyEq(dateToLookFor, d.date)) {
+                res = d;
+                return false;
+            }
+        });
+
+        return res;
+    }
+
+    function dateOnlyEq(d1, d2) {
+        var dA = new Date(d1);
+        var dB = new Date(d2);
+        dA.setHours(0, 0, 0, 0);
+        dB.setHours(0, 0, 0, 0);
+
+        return dA.getTime() == dB.getTime();
+    }
+
+    function logDateDay(opt) {
+        if (!getLogDate(opt.d)) {
+            opt.dsb = 1;
+        }
+    }
+
+    function loadLogsForDate(date) {
+        console.log(date);
+        loadPage(date, 1);
+    }
+
+    function loadPage(date, page) {
+        $.get('@Url.Action("GetLogs")', { date: date.CreationDate, page: page, pageSize: pageSize }, function (result) {
+
+            awef.loop(result, function (res) {
+                res.Date = new Date(res.Timestamp);
+                res.DateStr = res.Date.toLocaleDateString('en-gb', { day: "numeric", year: "numeric", month: "numeric", hour: "numeric", minute: "numeric", second: "numeric", hour12: false }),
+                    res.Message = getMessage(res)
+            });
+
+            if (page == 1) {
+                logData = result;
+            } else {
+                logData = logData.concat(result);
+            }
+
+            logData = logData.sort(function (a, b) { return b.Date - a.Date });
+
+            loadGrid();
+
+            if (result.length >= pageSize) {
+                setTimeout(function () {
+                    loadPage(date, page + 1);
+                }, 50);
+            }
+        });
+    }
+
+    function gridLogsGetData(sgp) {
+        var gp = aweUtils.getGridParams(sgp);
+
+        var where = awef.where, contains = awef.scont, loop = awef.loop;
+        var gp = aweUtils.getGridParams(sgp);
+        var list = logData;
+
+        // eval search
+        if (gp.search) {
+            var words = gp.search.toLowerCase().split(" ");
+
+            list = where(list, function (o) {
+                var matches = 0;
+                loop(words, function (w) {
+                    if (contains(o.Message, w) || contains(o.DateStr, w) || contains(o.Level, w) || contains(o.TraceId || '', w)
+                        || contains(o.SpanId || '', w)) matches++;
+                });
+
+                return matches === words.length;
+            });
+        }
+
+        return aweUtils.gridModelBuilder(
+            {
+                gp: gp,
+                items: list
+            });
+    }
+
+    function getMessage(lobj) {
+        var templ = lobj.MessageTemplate;
+        var props = lobj.Properties;
+
+        for (var prop in props) {
+            var val = props[prop];
+
+            templ = templ.replaceAll('{' + prop + '}', val);
+        }
+
+        return templ;
+    }
+</script>
+<style>
+    #gridLogs {
+        height: max(300px, calc(100vh - 390px));
+    }
+</style>

@@ -1,0 +1,19 @@
+@model ContactUsMessage
+
+<div class="displayGroup">
+    <div class="efield">
+        <div class="elabel">
+            From:
+        </div>
+        @Model.Email
+    </div>
+    <div class="efield">
+        <div class="elabel">
+            Date UTC:
+        </div>
+        @Model.DateCreated
+    </div>
+</div>
+
+<hr />
+@Model.Message

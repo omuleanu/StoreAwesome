@@ -1,0 +1,11 @@
+<div class="efield">
+    <div class="econt">
+        <div class="elabel">
+            @Html.Label("", null, new { @for = Html.ViewContext.HttpContext.Items[AwesomeSettings.ContextKey] + ViewData.TemplateInfo.GetFullHtmlFieldName(string.Empty) + ViewData["__idpostfix"] })
+        </div>
+        <div class="einput">
+            @RenderBody()
+        </div>
+    </div>
+    @Html.ValidationMessage("")
+</div>

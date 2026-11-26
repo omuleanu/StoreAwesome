@@ -1,0 +1,22 @@
+<script>
+    window.noCornerCartHover = 1; // stop corner cart hover
+</script>
+<div class="">
+    <div id="centerCont" class="cartBox">
+        <div id="successCont" class="cartMain box">
+            <h1>Thank You</h1>
+            <p>Your order was placed successfully. </p>
+            <p>Check your e-mail for your order confirmation.</p>
+            <p>Contact us if you have any questions.</p>
+        </div>
+    </div>
+</div>
+
+@if(ViewData["id"] != null)
+{
+    <script>
+        $(function () {
+            cart.clear();
+        });
+    </script>
+}

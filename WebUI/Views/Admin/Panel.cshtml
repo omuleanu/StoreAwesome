@@ -1,0 +1,12 @@
+@{
+    Layout = "_AdminLayout2";
+    ViewData["Title"] = "Admin Panel";
+}
+
+<ul class="menuList">
+    <li><a href="@Url.Action("Index", "AdminProducts")">Products</a></li>
+    <li><a href="@Url.Action("Index", "AdminOrders")">Orders</a></li>
+    <li><a href="@Url.Action("Index", "AdminContactUsMessages")">Contact us messages</a></li>    
+    <li><a href="@Url.Action("Advanced", "Admin")">Advanced</a></li>    
+</ul>
+

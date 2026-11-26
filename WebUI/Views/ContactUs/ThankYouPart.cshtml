@@ -1,0 +1,13 @@
+<h1>
+    Thank You,
+    <br />
+    <br />
+    Your message has been sent.
+</h1>
+<br />
+
+<input type="hidden" id="cupivot" />
+<script>
+    $('#cupivot').closest('.awe-popup').data('o').cx.api.close();
+    awe.flash(awem.notif('Thank You,<br/>Your message has been sent. <br/> If you do not receive a response within 24h please make sure to <b>check your spam/junk folder</b>.', 0, 'cumsg'));
+</script>
