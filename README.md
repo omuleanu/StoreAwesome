@@ -12,16 +12,17 @@ Store web app built using ASP.NET Core and [ASP.NET Core Awesome Components](htt
 ### Prerequisites
 * [.NET SDK](https://dotnet.microsoft.com/download)
 
-### Option A: SQL Server (Default)
+### Database Setup
+#### Option A: SQL Server (Default)
 1. Create the database by executing `DB.sql`.
 2. Update the connection string in `appsettings.json`.
 
-### Option B: MongoDB
+#### Option B: MongoDB
 1. Open `Program.cs` and set `useMongoDb` to `true`.
 2. Set the `MONGODB_URI` environment variable to your MongoDB connection string.
 3. Verify the database name in `appsettings.json`.
 
-### 2. reCAPTCHA Configuration
+### reCAPTCHA Configuration
 In `appsettings.json`, update your Google reCAPTCHA v2 keys:
 ```json
 "CaptchaSiteKey": "your_site_key",
