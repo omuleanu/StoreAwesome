@@ -3,6 +3,7 @@
 Store web app built using ASP.NET Core and [ASP.NET Core Awesome Components](https://www.aspnetawesome.com) [![NuGet](https://img.shields.io/nuget/v/Omu.AwesomeMvc.svg)](https://www.nuget.org/packages/Omu.AwesomeMvc) to demonstrate how the Awesome components can be used to build a store or similar web application.
 
 * **Live Demo:** [store.aspnetawesome.com](https://store.aspnetawesome.com)
+* **Video Demo:** [Watch on YouTube](https://www.youtube.com/watch?v=tKOw5FEJXg8)
 
 ---
 
