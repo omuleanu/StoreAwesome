@@ -1,6 +1,6 @@
 # Store Awesome
 
-Store web app built using ASP.NET Core and [ASP.NET Core Awesome Components](https://www.aspnetawesome.com) to demonstrate how the Awesome components can be used to build a store or similar web application.
+Store web app built using ASP.NET Core and [ASP.NET Core Awesome Components](https://www.aspnetawesome.com) [![NuGet](https://img.shields.io/nuget/v/Omu.AwesomeMvc.svg)](https://www.nuget.org/packages/Omu.AwesomeMvc) to demonstrate how the Awesome components can be used to build a store or similar web application.
 
 * **Live Demo:** [store.aspnetawesome.com](https://store.aspnetawesome.com)
 
@@ -29,7 +29,7 @@ In `appsettings.json`, update your Google reCAPTCHA v2 keys:
 
 (reCaptcha is used in the contact us form, for now)
 
-> **Note on ImageSharp Licensing:** This project uses [SixLabors.ImageSharp](https://github.com/SixLabors/ImageSharp), which is licensed under the Six Labors Split License. Without a commercial license, the latest version can only be built in **Debug** mode (`dotnet run --configuration Debug`). You can obtain a license on the [Six Labors website](https://sixlabors.com).
+> **Note on ImageSharp Licensing:** This project uses [SixLabors.ImageSharp](https://github.com/SixLabors/ImageSharp), which is licensed under the Six Labors Split License. Without a license (commercial or free/community), the latest version can only be built in **Debug** mode (`dotnet run --configuration Debug`). You can obtain a license on the [Six Labors website](https://sixlabors.com).
 
 ---
 
@@ -41,6 +41,13 @@ In `appsettings.json`, update your Google reCAPTCHA v2 keys:
 * **[ImageSharp](https://github.com/SixLabors/ImageSharp)** – Image processing
 * **[Cropper.js](https://github.io)** – Client-side image cropping
 * **[Summernote](https://summernote.org)** – WYSIWYG rich text editor
+
+---
+
+## 🔗 Other Demos
+
+* **[AwesomeRazorPagesDemo](https://github.com)** – ASP.NET Core Awesome Razor Pages demo
+* **[AwesomeMinSetupCore](https://github.com)** – ASP.NET Core Awesome minimal setup demo
 
 ---
 
